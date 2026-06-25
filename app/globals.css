@@ -1,26 +1,79 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * ModestShop – Global Styles
+ *
+ * Design System:
+ * - Font: Montserrat (Google Fonts) via next/font
+ * - Primary accent: Orange-500 (#f97316)
+ * - Background: Gray-50 (#f9fafb)
+ * - Typography scale follows industry-standard h1–h6 hierarchy
+ *
+ * Typography Standards (applied per component):
+ * h1: 5xl–8xl, extrabold  – Page hero headline (one per page)
+ * h2: 3xl–6xl, extrabold  – Section titles
+ * h3: xl–2xl, bold        – Sub-section / category titles
+ * h4: sm–base, semibold   – Card titles / product names
+ * h5: sm, bold uppercase  – Footer column headings
+ * h6: sm, bold uppercase  – Minor headings (newsletter, etc.)
+ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #f9fafb;
+  --foreground: #1f2937;
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply min-h-screen bg-gray-50 text-gray-800;
+  }
+
+  /* Industry-standard heading typography scale */
+  h1 {
+    @apply text-5xl font-extrabold leading-tight tracking-tight;
+  }
+  h2 {
+    @apply text-3xl font-extrabold leading-snug tracking-wider;
+  }
+  h3 {
+    @apply text-xl font-bold leading-snug;
+  }
+  h4 {
+    @apply text-sm font-semibold leading-normal;
+  }
+  h5 {
+    @apply text-sm font-bold uppercase tracking-wider;
+  }
+  h6 {
+    @apply text-sm font-bold uppercase tracking-wider;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Smooth scrollbar styling */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 }
